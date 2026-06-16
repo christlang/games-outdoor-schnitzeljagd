@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Schnitzeljagd</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="map"></div>
+
+  <div id="object-popup" class="popup hidden">
+    <div class="popup-content">
+      <h2 id="popup-title"></h2>
+      <p id="popup-text"></p>
+      <button id="popup-close">Schließen</button>
+    </div>
+  </div>
+
+  <div id="toolbar">
+    <button id="btn-import" title="Session laden">&#128194;</button>
+    <button id="btn-center" title="Auf Position zentrieren">&#127919;</button>
+    <span id="status-gps" class="status-dot" title="GPS-Status"></span>
+  </div>
+
+  <script type="module" src="/src/game.js"></script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: sans-serif;
+  background: #1a1a2e;
+  color: #eee;
+}
+
+/* ── Spielansicht ───────────────────────────────────── */
+
+#map {
+  position: absolute;
+  inset: 0;
+}
+
+#toolbar {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  z-index: 1000;
+}
+
+#toolbar button {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  border: none;
+  background: rgba(30, 30, 60, 0.9);
+  color: #fff;
+  font-size: 1.25rem;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+.status-dot {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: #888;
+  align-self: center;
+  transition: background 0.3s;
+}
+
+.status-dot.active  { background: #4caf50; }
+.status-dot.waiting { background: #ff9800; }
+.status-dot.error   { background: #f44336; }
+
+/* ── Popup ──────────────────────────────────────────── */
+
+.popup {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.6);
+  z-index: 2000;
+}
+
+.popup.hidden { display: none; }
+
+.popup-content {
+  background: #1e1e3f;
+  border: 1px solid #444;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  width: min(90vw, 28rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.popup-content h2 { font-size: 1.2rem; color: #a0c4ff; }
+.popup-content p  { line-height: 1.5; }
+
+.popup-content button {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 0.4rem;
+  background: #3a6fd8;
+  color: #fff;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.popup-buttons {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+button.danger { background: #c0392b; }
+
+/* ── Admin-Layout ───────────────────────────────────── */
+
+body.admin {
+  display: flex;
+}
+
+body.admin #map {
+  position: relative;
+  flex: 1;
+  height: 100vh;
+}
+
+#sidebar {
+  width: 18rem;
+  height: 100vh;
+  overflow-y: auto;
+  background: #12122a;
+  border-right: 1px solid #333;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  flex-shrink: 0;
+  z-index: 1000;
+}
+
+#sidebar h1 { font-size: 1.3rem; color: #a0c4ff; }
+#sidebar h2 { font-size: 1rem; color: #7eb8f7; margin-bottom: 0.4rem; }
+
+#sidebar label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  color: #bbb;
+}
+
+#sidebar input[type="text"],
+#sidebar input[type="number"],
+#sidebar textarea {
+  padding: 0.4rem 0.6rem;
+  border-radius: 0.3rem;
+  border: 1px solid #444;
+  background: #1e1e3f;
+  color: #eee;
+  font-size: 0.9rem;
+}
+
+#object-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+#object-list li {
+  padding: 0.5rem 0.6rem;
+  background: #1e1e3f;
+  border-radius: 0.3rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  border: 1px solid transparent;
+}
+
+#object-list li:hover { border-color: #3a6fd8; }
+
+.hint { font-size: 0.8rem; color: #888; margin-top: 0.25rem; }
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.actions button {
+  padding: 0.6rem;
+  border: none;
+  border-radius: 0.4rem;
+  background: #3a6fd8;
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.actions a {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #a0c4ff;
+  text-decoration: none;
+  padding: 0.4rem;
+}
+
+/* ── Admin-Popup Felder ─────────────────────────────── */
+
+#object-editor .popup-content label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 0.85rem;
+  color: #bbb;
+}
+
+#object-editor input,
+#object-editor textarea {
+  padding: 0.4rem 0.6rem;
+  border-radius: 0.3rem;
+  border: 1px solid #444;
+  background: #12122a;
+  color: #eee;
+  font-size: 0.9rem;
+}
+
+/* ── Fog-Canvas ─────────────────────────────────────── */
+
+#fog-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 400;
+}
