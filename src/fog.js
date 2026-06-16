@@ -37,7 +37,7 @@ export class FogLayer {
 
     // fill with fog
     ctx.globalCompositeOperation = 'source-over'
-    ctx.fillStyle = 'rgba(20, 20, 50, 0.85)'
+    ctx.fillStyle = 'rgba(0, 0, 0, 1)'
     ctx.fillRect(0, 0, size.x, size.y)
 
     // erase where player has been
