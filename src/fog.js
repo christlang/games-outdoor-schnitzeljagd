@@ -1,8 +1,5 @@
-/**
- * Fog-of-War overlay using an HTML5 Canvas placed over the Leaflet map.
- * The canvas is filled with a dark color; GPS positions are "erased"
- * by drawing transparent circles with destination-out compositing.
- */
+const BUFFER = 512 // Pixel-Puffer über den Viewport hinaus (jede Seite)
+
 export class FogLayer {
   constructor(map) {
     this._map = map
@@ -10,48 +7,41 @@ export class FogLayer {
     this._canvas.id = 'fog-canvas'
     this._ctx = this._canvas.getContext('2d')
 
-    map.getPanes().overlayPane.appendChild(this._canvas)
+    map.getContainer().appendChild(this._canvas)
 
-    map.on('moveend resize', () => this._redraw())
-    this._revealedPoints = [] // [{lat, lng, radius}]
-    this._resize()
-  }
-
-  _resize() {
-    const size = this._map.getSize()
-    this._canvas.width = size.x
-    this._canvas.height = size.y
+    map.on('move zoom resize', () => this._redraw())
+    this._revealedPoints = []
     this._redraw()
   }
 
   _redraw() {
     const size = this._map.getSize()
-    this._canvas.width = size.x
-    this._canvas.height = size.y
+    const w = size.x + BUFFER * 2
+    const h = size.y + BUFFER * 2
 
-    const topLeft = this._map.containerPointToLayerPoint([0, 0])
-    this._canvas.style.transform = `translate(${topLeft.x}px, ${topLeft.y}px)`
+    this._canvas.width = w
+    this._canvas.height = h
+    this._canvas.style.left = `-${BUFFER}px`
+    this._canvas.style.top = `-${BUFFER}px`
 
     const ctx = this._ctx
-    ctx.clearRect(0, 0, size.x, size.y)
-
-    // fill with fog
     ctx.globalCompositeOperation = 'source-over'
-    ctx.fillStyle = 'rgba(0, 0, 0, 1)'
-    ctx.fillRect(0, 0, size.x, size.y)
+    ctx.fillStyle = '#000'
+    ctx.fillRect(0, 0, w, h)
 
-    // erase where player has been
     ctx.globalCompositeOperation = 'destination-out'
     for (const { lat, lng, radius } of this._revealedPoints) {
-      const point = this._map.latLngToContainerPoint([lat, lng])
-      const radiusPx = this._metersToPixels(radius, lat)
-      const grad = ctx.createRadialGradient(point.x, point.y, 0, point.x, point.y, radiusPx)
+      const p = this._map.latLngToContainerPoint([lat, lng])
+      const cx = p.x + BUFFER
+      const cy = p.y + BUFFER
+      const r = this._metersToPixels(radius, lat)
+      const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, r)
       grad.addColorStop(0, 'rgba(0,0,0,1)')
       grad.addColorStop(0.7, 'rgba(0,0,0,0.9)')
       grad.addColorStop(1, 'rgba(0,0,0,0)')
       ctx.fillStyle = grad
       ctx.beginPath()
-      ctx.arc(point.x, point.y, radiusPx, 0, Math.PI * 2)
+      ctx.arc(cx, cy, r, 0, Math.PI * 2)
       ctx.fill()
     }
 
@@ -60,7 +50,6 @@ export class FogLayer {
 
   _metersToPixels(meters, lat) {
     const zoom = this._map.getZoom()
-    // meters per pixel at given latitude and zoom
     const metersPerPx = (156543.03392 * Math.cos((lat * Math.PI) / 180)) / Math.pow(2, zoom)
     return meters / metersPerPx
   }
