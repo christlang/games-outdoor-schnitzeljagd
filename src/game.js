@@ -13,7 +13,7 @@ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
 
 const fog = new FogLayer(map)
 
-let session = loadSession()
+let session = null
 let playerMarker = null
 const triggeredObjects = new Set()
 const objectMarkers = []
@@ -26,7 +26,9 @@ const objectIcon = L.divIcon({
 })
 
 function applySession(s) {
+  console.log('applySession ', s)
   session = s
+  document.getElementById('game-title').textContent = s.name
   map.setView(s.map.center, s.map.zoom)
   fog.clear()
 
@@ -40,11 +42,26 @@ function applySession(s) {
   }
 }
 
-if (session) {
-  applySession(session)
-} else {
-  map.setView([48.7758, 9.1829], 15)
+async function init() {
+  try {
+    console.log('init')
+    const res = await fetch('./games/game_1.json')
+    if (res.ok) {
+      console.log('init okay')
+      applySession(await res.json())
+      return
+    }
+  } catch { /* Datei nicht vorhanden */ }
+
+  const stored = loadSession()
+  if (stored) {
+    applySession(stored)
+  } else {
+    map.setView([48.7758, 9.1829], 15)
+  }
 }
+
+init()
 
 // ── GPS ──────────────────────────────────────────────
 
