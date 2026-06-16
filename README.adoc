@@ -1,20 +1,40 @@
 == games-outdoor-schnitzeljagd
 
-Bei diesem Spiel soll ein open-street-map Kartenausschnitt mit "Nebel" belegt sein.
+Bei diesem Spiel soll ein OpenStreetMap-Kartenausschnitt mit "Nebel" (Fog of War) belegt sein.
 
-Wenn man eine Strecke geht, verschwindet der Nebel.
-Wenn man in die nähe von Objekten auf der Karte gelangt, dann wird ein Text angezeigt.
+Wenn man eine Strecke geht, verschwindet der Nebel in einem konfigurierbaren Radius um den GPS-Pfad.
+Wenn man in die Nähe von Objekten auf der Karte gelangt, wird ein Text oder Rätsel angezeigt.
 
-== Admin Oberfläche
+=== Spielmechanik
 
-Es gibt eine Admin-Oberfläche, in der man Objekte hinzufügen kann.
+* Freie Erkundung: Kein festes Ziel, keine vorgegebene Reihenfolge.
+* Spieler erkunden die Karte und entdecken Objekte in beliebiger Reihenfolge.
+* Jedes Objekt hat einen konfigurierbaren Auslöseradius (in Metern).
+* Sobald der Spieler den Auslöseradius betritt, erscheint der hinterlegte Text/das Rätsel.
 
-In der Admin-Oberfläche soll auch der Kartenausschnitt ausgewählt werden können.
+=== Admin-Oberfläche
 
-=== technische Aspekte
+Es gibt eine Admin-Oberfläche, in der man eine Spielsession konfigurieren kann:
 
-Das Spiel soll im Browser unter Android laufen.
+* Kartenausschnitt (Mittelpunkt und Zoomstufe) auswählen
+* Objekte auf der Karte platzieren (GPS-Koordinaten per Klick auf die Karte)
+* Pro Objekt: Name, Text/Rätsel und Auslöseradius festlegen
+* Aufdeckradius (Breite des sichtbaren Streifens beim Gehen) konfigurieren
+* Fertige Session als Datei exportieren (JSON)
 
-Es soll aktuell kein Backend genutzt werden, sondern alles auf dem Tablett passieren.
+=== Datentransfer (Admin → Spielgerät)
 
-Die Karte soll zoom-bar sein.
+Da kein Backend genutzt wird, erfolgt die Übertragung der Spielkonfiguration wie folgt:
+
+* Der Admin exportiert die Session als JSON-Datei oder QR-Code.
+* Der Spieler importiert die Datei auf seinem Gerät im Browser.
+* Der Spielfortschritt (aufgedeckte Kartenbereiche) verbleibt lokal auf dem Spielgerät (z.B. localStorage / IndexedDB).
+
+=== Technische Aspekte
+
+* Das Spiel läuft vollständig im Browser unter Android (kein App-Install nötig).
+* Kein Backend — alle Daten liegen lokal auf dem Gerät.
+* Die Karte ist zoombar.
+* GPS-Zugriff über die Browser Geolocation API.
+* Kartendarstellung mit OpenStreetMap-Tiles (z.B. via Leaflet.js).
+* Nebel-Effekt: Canvas-Overlay oder SVG-Maske über der Karte.
