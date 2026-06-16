@@ -7,7 +7,7 @@ export class FogLayer {
     this._canvas.id = 'fog-canvas'
     this._ctx = this._canvas.getContext('2d')
 
-    map.getContainer().appendChild(this._canvas)
+    map.createPane('fog').appendChild(this._canvas)
 
     map.on('move zoom resize', () => this._redraw())
     this._revealedPoints = []
@@ -21,8 +21,9 @@ export class FogLayer {
 
     this._canvas.width = w
     this._canvas.height = h
-    this._canvas.style.left = `-${BUFFER}px`
-    this._canvas.style.top = `-${BUFFER}px`
+    const origin = this._map.containerPointToLayerPoint([0, 0])
+    this._canvas.style.left = `${origin.x - BUFFER}px`
+    this._canvas.style.top = `${origin.y - BUFFER}px`
 
     const ctx = this._ctx
     ctx.globalCompositeOperation = 'source-over'
