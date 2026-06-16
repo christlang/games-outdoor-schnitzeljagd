@@ -1,3 +1,4 @@
+import 'leaflet/dist/leaflet.css'
 import L from 'leaflet'
 import { FogLayer } from './fog.js'
 import { GpsTracker, distanceMeters } from './geolocation.js'
