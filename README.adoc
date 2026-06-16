@@ -1,0 +1,20 @@
+== games-outdoor-schnitzeljagd
+
+Bei diesem Spiel soll ein open-street-map Kartenausschnitt mit "Nebel" belegt sein.
+
+Wenn man eine Strecke geht, verschwindet der Nebel.
+Wenn man in die nähe von Objekten auf der Karte gelangt, dann wird ein Text angezeigt.
+
+== Admin Oberfläche
+
+Es gibt eine Admin-Oberfläche, in der man Objekte hinzufügen kann.
+
+In der Admin-Oberfläche soll auch der Kartenausschnitt ausgewählt werden können.
+
+=== technische Aspekte
+
+Das Spiel soll im Browser unter Android laufen.
+
+Es soll aktuell kein Backend genutzt werden, sondern alles auf dem Tablett passieren.
+
+Die Karte soll zoom-bar sein.
