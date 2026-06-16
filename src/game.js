@@ -16,11 +16,28 @@ const fog = new FogLayer(map)
 let session = loadSession()
 let playerMarker = null
 const triggeredObjects = new Set()
+const objectMarkers = []
+
+const objectIcon = L.divIcon({
+  className: '',
+  html: '<div style="width:14px;height:14px;background:#f0a500;border:2px solid #fff;border-radius:50%;box-shadow:0 0 6px rgba(0,0,0,0.6)"></div>',
+  iconSize: [14, 14],
+  iconAnchor: [7, 7],
+})
 
 function applySession(s) {
   session = s
   map.setView(s.map.center, s.map.zoom)
   fog.clear()
+
+  objectMarkers.forEach((m) => map.removeLayer(m))
+  objectMarkers.length = 0
+
+  for (const obj of s.objects ?? []) {
+    const m = L.marker([obj.lat, obj.lng], { icon: objectIcon, interactive: false })
+      .addTo(map)
+    objectMarkers.push(m)
+  }
 }
 
 if (session) {
