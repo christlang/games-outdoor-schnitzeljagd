@@ -8,6 +8,7 @@ import {
   importSessionFromFile,
   generateId,
 } from './session.js'
+import { GpsTracker } from './geolocation.js'
 
 // ── Karte ────────────────────────────────────────────
 
@@ -187,6 +188,36 @@ document.getElementById('file-input').addEventListener('change', async (e) => {
 function persist() {
   saveSession(session)
 }
+
+// ── Eigener Standort ──────────────────────────────────
+
+let myLocationMarker = null
+
+const gps = new GpsTracker({
+  onPosition(lat, lng) {
+    if (!myLocationMarker) {
+      myLocationMarker = L.circleMarker([lat, lng], {
+        radius: 8,
+        color: '#fff',
+        fillColor: '#3a6fd8',
+        fillOpacity: 1,
+        weight: 2,
+        zIndexOffset: 1000,
+      }).addTo(map).bindTooltip('Mein Standort', { permanent: false, direction: 'top' })
+    } else {
+      myLocationMarker.setLatLng([lat, lng])
+    }
+  },
+  onError() {},
+})
+
+gps.start()
+
+document.getElementById('btn-locate').addEventListener('click', () => {
+  if (myLocationMarker) {
+    map.setView(myLocationMarker.getLatLng(), map.getZoom())
+  }
+})
 
 // ── Init ──────────────────────────────────────────────
 

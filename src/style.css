@@ -228,6 +228,26 @@ body.admin #map {
   font-size: 0.9rem;
 }
 
+/* ── Admin: Standort-Button ─────────────────────────── */
+
+#btn-locate {
+  position: absolute;
+  bottom: 1.5rem;
+  right: 1rem;
+  z-index: 1000;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  border: none;
+  background: rgba(30, 30, 60, 0.9);
+  color: #fff;
+  font-size: 1.4rem;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+#btn-locate:hover { background: #3a6fd8; }
+
 /* ── Fog-Canvas ─────────────────────────────────────── */
 
 .leaflet-fog-pane {
