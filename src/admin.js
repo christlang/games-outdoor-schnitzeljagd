@@ -161,6 +161,12 @@ document.getElementById('fog-radius').addEventListener('input', (e) => {
 
 // ── Export / Import ───────────────────────────────────
 
+document.getElementById('btn-reset-fog').addEventListener('click', () => {
+  if (confirm(`Aufgedeckten Nebel für "${session.name}" zurücksetzen?`)) {
+    localStorage.removeItem(`fog_${session.name}`)
+  }
+})
+
 document.getElementById('btn-export').addEventListener('click', () => {
   syncMapState()
   exportSessionAsFile(session)
