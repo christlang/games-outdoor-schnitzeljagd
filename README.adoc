@@ -38,3 +38,10 @@ Da kein Backend genutzt wird, erfolgt die Übertragung der Spielkonfiguration wi
 * GPS-Zugriff über die Browser Geolocation API.
 * Kartendarstellung mit OpenStreetMap-Tiles (z.B. via Leaflet.js).
 * Nebel-Effekt: Canvas-Overlay oder SVG-Maske über der Karte.
+
+
+== Links
+
+* Spiel-Sicht: http://localhost:5173/
+* Admin-Sicht: http://localhost:5173/admin
+* Spiel laden: http://localhost:5173/?game=game_1 -> lädt games/game_1.json

@@ -43,15 +43,16 @@ function applySession(s) {
 }
 
 async function init() {
-  try {
-    console.log('init')
-    const res = await fetch('./games/game_1.json')
-    if (res.ok) {
-      console.log('init okay')
-      applySession(await res.json())
-      return
-    }
-  } catch { /* Datei nicht vorhanden */ }
+  const gameParam = new URLSearchParams(window.location.search).get('game')
+  if (gameParam) {
+    try {
+      const res = await fetch(`./games/${gameParam}.json`)
+      if (res.ok) {
+        applySession(await res.json())
+        return
+      }
+    } catch { /* Datei nicht vorhanden */ }
+  }
 
   const stored = loadSession()
   if (stored) {
