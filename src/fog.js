@@ -11,6 +11,14 @@ export class FogLayer {
 
     map.on('move zoom resize', () => this._redraw())
     this._revealedPoints = []
+    this._storageKey = null
+    this._redraw()
+  }
+
+  load(storageKey) {
+    this._storageKey = storageKey
+    const raw = localStorage.getItem(storageKey)
+    this._revealedPoints = raw ? JSON.parse(raw) : []
     this._redraw()
   }
 
@@ -57,10 +65,16 @@ export class FogLayer {
 
   reveal(lat, lng, radiusMeters) {
     this._revealedPoints.push({ lat, lng, radius: radiusMeters })
+    if (this._storageKey) {
+      localStorage.setItem(this._storageKey, JSON.stringify(this._revealedPoints))
+    }
     this._redraw()
   }
 
   clear() {
+    if (this._storageKey) {
+      localStorage.removeItem(this._storageKey)
+    }
     this._revealedPoints = []
     this._redraw()
   }

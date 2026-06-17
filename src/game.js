@@ -26,11 +26,10 @@ const objectIcon = L.divIcon({
 })
 
 function applySession(s) {
-  console.log('applySession ', s)
   session = s
   document.getElementById('game-title').textContent = s.name
   map.setView(s.map.center, s.map.zoom)
-  fog.clear()
+  fog.load(`fog_${s.name}`)
 
   objectMarkers.forEach((m) => map.removeLayer(m))
   objectMarkers.length = 0
@@ -141,6 +140,7 @@ fileInput.addEventListener('change', async () => {
   if (!file) return
   try {
     const imported = await importSessionFromFile(file)
+    fog.clear()
     applySession(imported)
     triggeredObjects.clear()
   } catch (e) {
